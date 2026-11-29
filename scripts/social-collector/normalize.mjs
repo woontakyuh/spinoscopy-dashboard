@@ -72,6 +72,50 @@ export function normalizeDate(raw) {
   return d.toISOString().slice(0, 10)
 }
 
+/** "1.2K", "3.4M", "1.2만", "1,234", "" → 정수 */
+export function parseCount(raw) {
+  const t = String(raw ?? "").trim().replace(/,/g, "")
+  if (!t) return 0
+  const m = t.match(/^([\d.]+)\s*([KkMm천만]?)/)
+  if (!m) return 0
+  const n = Number(m[1])
+  if (!Number.isFinite(n)) return 0
+  const mul = { k: 1e3, K: 1e3, m: 1e6, M: 1e6, 천: 1e3, 만: 1e4 }[m[2]] ?? 1
+  return Math.round(n * mul)
+}
+
+/** X 트윗 하단 role=group aria-label → 반응 수. 예: "277 replies, 119 reposts, 917 likes, 785 bookmarks, 98293 views" */
+export function parseXGroup(label) {
+  const out = { likes: 0, replies: 0, reposts: 0, views: 0 }
+  for (const part of String(label || "").split(",")) {
+    const m = part.trim().match(/^([\d.,]+[KkMm]?)\s+(\w+)/)
+    if (!m) continue
+    const n = parseCount(m[1])
+    const k = m[2].toLowerCase()
+    if (k.startsWith("like")) out.likes = n
+    else if (k.startsWith("repl")) out.replies = n
+    else if (k.startsWith("repost") || k.startsWith("retweet")) out.reposts = n
+    else if (k.startsWith("view")) out.views = n
+  }
+  return out
+}
+
+/** 반응 점수(핫함): 좋아요 + 댓글×2 + 리포스트×3. 조회수는 X에만 있어 점수에서 뺀다 */
+export function heatScore(e) {
+  return (e?.likes ?? 0) + 2 * (e?.replies ?? 0) + 3 * (e?.reposts ?? 0)
+}
+
+/** 반응 수 → Notion number properties */
+export function engagementProps(e) {
+  return {
+    Likes: { number: e?.likes ?? 0 },
+    Replies: { number: e?.replies ?? 0 },
+    Reposts: { number: e?.reposts ?? 0 },
+    Views: { number: e?.views ?? null },
+    EngagedAt: { date: { start: new Date().toISOString() } },
+  }
+}
+
 /** 수집 항목 → Notion page properties */
 export function toNotionProperties(item, collectedAtISO) {
   const props = {
@@ -84,6 +128,7 @@ export function toNotionProperties(item, collectedAtISO) {
     CollectedAt: { date: { start: collectedAtISO } },
   }
   if (item.avatar) props.Avatar = { url: item.avatar }
+  if (item.engagement) Object.assign(props, engagementProps(item.engagement))
   if (item.postedAt) props.PostedAt = { date: { start: item.postedAt } }
   return props
 }

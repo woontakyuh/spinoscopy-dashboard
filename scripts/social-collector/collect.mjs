@@ -14,6 +14,9 @@ import {
   cleanThreadText,
   sinceDate,
   withinSince,
+  parseCount,
+  parseXGroup,
+  engagementProps,
 } from "./normalize.mjs"
 
 const NOTION_TOKEN = process.env.NOTION_TOKEN
@@ -102,7 +105,10 @@ const THREADS_EXTRACT = `
     let avatar='';
     el.querySelectorAll('a[href^="/@"]').forEach(an=>{ if(avatar) return; const h=an.getAttribute('href')||''; if(/^\\/@[^/]+\\/?$/.test(h)){ const im=an.querySelector('img'); if(im) avatar=im.src; } });
     if(!avatar){ const im=el.querySelector('img[src*="cdninstagram"],img[src*="fbcdn"]'); if(im) avatar=im.src; }
-    out.push({postId:m[1], text, url:href.startsWith('http')?href:'https://www.threads.com'+href, at:time?time.getAttribute('datetime'):'', avatar});
+    // 반응 수: 하단 버튼 svg <title>(Like/Reply/Repost/Share) 옆 숫자
+    const eng={};
+    el.querySelectorAll('svg title').forEach(t=>{ const k=(t.textContent||'').trim(); if(!/^(Like|Reply|Repost|Share)$/.test(k)) return; const b=t.closest('[role="button"]'); eng[k]=b?(b.innerText||'').trim():''; });
+    out.push({postId:m[1], text, url:href.startsWith('http')?href:'https://www.threads.com'+href, at:time?time.getAttribute('datetime'):'', avatar, eng});
   });
   return out;`
 
@@ -114,7 +120,8 @@ const X_EXTRACT = `
     const link=time&&time.closest('a')?time.closest('a').href:'';
     const m=link.match(/status\\/(\\d+)/); if(!m) return;
     const im=a.querySelector('img[src*="profile_images"]');
-    out.push({postId:m[1], text:(t?t.innerText:'').trim(), url:link, at:time?time.getAttribute('datetime'):'', avatar:im?im.src:''});
+    const g=a.querySelector('[role="group"][aria-label]');
+    out.push({postId:m[1], text:(t?t.innerText:'').trim(), url:link, at:time?time.getAttribute('datetime'):'', avatar:im?im.src:'', group:g?g.getAttribute('aria-label'):''});
   });
   return out;`
 
@@ -129,6 +136,12 @@ function collectThreads(account, cutoff) {
       url: r.url,
       postedAt: normalizeDate(r.at),
       avatar: r.avatar || "",
+      engagement: {
+        likes: parseCount(r.eng?.Like),
+        replies: parseCount(r.eng?.Reply),
+        reposts: parseCount(r.eng?.Repost),
+        views: null,
+      },
     }))
     .filter((it) => withinSince(it, cutoff))
 }
@@ -144,6 +157,7 @@ function collectX(handle, cutoff) {
       url: r.url || `https://x.com/${handle}/status/${r.postId}`,
       postedAt: normalizeDate(r.at),
       avatar: r.avatar || "",
+      engagement: parseXGroup(r.group),
     }))
     .filter((it) => it.text && withinSince(it, cutoff))
 }
@@ -151,7 +165,7 @@ function collectX(handle, cutoff) {
 // ─── Notion ───
 // 기존 PostId 전체를 페이지네이션으로 수집 (100건 제한 금지 — 중복 적재 방지)
 async function fetchExistingPostIds() {
-  const ids = []
+  const ids = new Map() // postId → pageId
   let cursor
   do {
     const res = await fetch(`${NOTION_BASE}/databases/${NOTION_DB}/query`, {
@@ -163,11 +177,21 @@ async function fetchExistingPostIds() {
     const data = await res.json()
     for (const p of data.results ?? []) {
       const id = (p.properties?.PostId?.rich_text ?? []).map((r) => r.plain_text ?? "").join("")
-      if (id) ids.push(id)
+      if (id) ids.set(id, p.id)
     }
     cursor = data.has_more ? data.next_cursor : undefined
   } while (cursor)
   return ids
+}
+
+// 이미 적재된 글은 반응 수만 최신으로 갱신(반응은 시간이 지나며 늘어난다)
+async function updateEngagement(pageId, engagement) {
+  const res = await fetch(`${NOTION_BASE}/pages/${pageId}`, {
+    method: "PATCH",
+    headers: NOTION_HEADERS,
+    body: JSON.stringify({ properties: engagementProps(engagement) }),
+  })
+  if (!res.ok) throw new Error(`Notion update ${res.status}: ${await res.text()}`)
 }
 
 async function insertPage(item, collectedAtISO) {
@@ -207,14 +231,14 @@ async function main() {
   ]
   log(`총 수집 ${collected.length}건 (cutoff ${cutoff})`)
 
-  let existing = []
+  let existing = new Map()
   try {
     existing = await fetchExistingPostIds()
   } catch (e) {
     log("기존 PostId 조회 실패 — 진행:", e.message)
   }
 
-  const fresh = dedupeByPostId(collected, existing)
+  const fresh = dedupeByPostId(collected, [...existing.keys()])
   log(`신규 ${fresh.length}건 적재 시작`)
 
   let ok = 0
@@ -227,6 +251,20 @@ async function main() {
     }
   }
   log(`완료: ${ok}/${fresh.length}건 적재`)
+
+  // 기존 글 반응 수 갱신(7일 윈도우 안에서 이번에 다시 본 글만)
+  const freshIds = new Set(fresh.map((x) => x.postId))
+  const again = collected.filter((x) => x.engagement && existing.has(x.postId) && !freshIds.has(x.postId))
+  let up = 0
+  for (const item of again) {
+    try {
+      await updateEngagement(existing.get(item.postId), item.engagement)
+      up++
+    } catch (e) {
+      log("반응 갱신 실패 (스킵):", item.postId, e.message)
+    }
+  }
+  log(`반응 수 갱신: ${up}/${again.length}건`)
 }
 
 main().catch((e) => {

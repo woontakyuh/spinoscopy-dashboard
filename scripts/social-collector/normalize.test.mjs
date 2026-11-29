@@ -71,3 +71,32 @@ test("toNotionProperties: 속성 매핑 + PostedAt 선택", () => {
   const noDate = toNotionProperties({ platform: "x", account: "k", postId: "1", text: "t", url: "u" }, "2026-06-22T00:00:00.000Z")
   assert.equal(noDate.PostedAt, undefined)
 })
+
+import { parseCount, parseXGroup, heatScore, engagementProps } from "./normalize.mjs"
+
+test("parseCount: K·M·만·콤마·빈값", () => {
+  assert.equal(parseCount("917"), 917)
+  assert.equal(parseCount("1.2K"), 1200)
+  assert.equal(parseCount("3.4M"), 3400000)
+  assert.equal(parseCount("1.5만"), 15000)
+  assert.equal(parseCount("1,234"), 1234)
+  assert.equal(parseCount(""), 0)
+  assert.equal(parseCount(undefined), 0)
+})
+
+test("parseXGroup: X role=group aria-label", () => {
+  assert.deepEqual(parseXGroup("277 replies, 119 reposts, 917 likes, 785 bookmarks, 98293 views"), { likes: 917, replies: 277, reposts: 119, views: 98293 })
+  assert.deepEqual(parseXGroup(""), { likes: 0, replies: 0, reposts: 0, views: 0 })
+})
+
+test("heatScore: 좋아요 + 댓글×2 + 리포스트×3", () => {
+  assert.equal(heatScore({ likes: 58, replies: 1, reposts: 12 }), 58 + 2 + 36)
+  assert.equal(heatScore(null), 0)
+})
+
+test("toNotionProperties: 반응 수 포함", () => {
+  const p = toNotionProperties({ platform: "x", account: "a", postId: "1", text: "t", url: "", engagement: { likes: 3, replies: 1, reposts: 0, views: 10 } }, "2026-11-30T00:00:00Z")
+  assert.equal(p.Likes.number, 3)
+  assert.equal(p.Views.number, 10)
+  assert.ok(engagementProps({}).EngagedAt.date.start)
+})

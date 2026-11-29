@@ -38,6 +38,11 @@ const created = await j(
         FullText: { rich_text: {} },
         PostedAt: { date: {} },
         CollectedAt: { date: {} },
+        Likes: { number: {} },
+        Replies: { number: {} },
+        Reposts: { number: {} },
+        Views: { number: {} },
+        EngagedAt: { date: {} },
       },
     }),
   })
