@@ -7,6 +7,9 @@
 // 실행: node collect.mjs   (launchd 1h)
 
 import { execFileSync } from "node:child_process"
+import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
 import {
   dedupeByPostId,
   normalizeDate,
@@ -29,6 +32,10 @@ const NOTION_HEADERS = {
 }
 
 const SINCE_DAYS = 7
+// 글에 붙은 사진: 서명 링크가 며칠 뒤 만료되므로 수집할 때 이 Mac에 받아 둔다(조간 카드가 읽고 싣는다)
+const MEDIA_DIR = process.env.SOCIAL_MEDIA_DIR || join(homedir(), "Library/Application Support/spino-social/media")
+const DRY = process.argv.includes("--dry") // Notion 쓰기 없이 수집·사진 저장만
+const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean)
 const ACCOUNTS = {
   threads: [
     "choi.openai",
@@ -108,7 +115,10 @@ const THREADS_EXTRACT = `
     // 반응 수: 하단 버튼 svg <title>(Like/Reply/Repost/Share) 옆 숫자
     const eng={};
     el.querySelectorAll('svg title').forEach(t=>{ const k=(t.textContent||'').trim(); if(!/^(Like|Reply|Repost|Share)$/.test(k)) return; const b=t.closest('[role="button"]'); eng[k]=b?(b.innerText||'').trim():''; });
-    out.push({postId:m[1], text, url:href.startsWith('http')?href:'https://www.threads.com'+href, at:time?time.getAttribute('datetime'):'', avatar, eng});
+    // 글에 붙은 사진·영상 썸네일·링크 미리보기(프로필 사진 제외, 150px 이상)
+    const media=[];
+    el.querySelectorAll('img').forEach(im=>{ if(im.closest('a[href^="/@"]')) return; const w=im.naturalWidth||0,h=im.naturalHeight||0; if(w<150||h<100) return; const s=im.currentSrc||im.src; if(s&&!media.includes(s)) media.push(s); });
+    out.push({postId:m[1], text, url:href.startsWith('http')?href:'https://www.threads.com'+href, at:time?time.getAttribute('datetime'):'', avatar, eng, media});
   });
   return out;`
 
@@ -121,7 +131,9 @@ const X_EXTRACT = `
     const m=link.match(/status\\/(\\d+)/); if(!m) return;
     const im=a.querySelector('img[src*="profile_images"]');
     const g=a.querySelector('[role="group"][aria-label]');
-    out.push({postId:m[1], text:(t?t.innerText:'').trim(), url:link, at:time?time.getAttribute('datetime'):'', avatar:im?im.src:'', group:g?g.getAttribute('aria-label'):''});
+    const media=[];
+    a.querySelectorAll('[data-testid="tweetPhoto"] img, [data-testid^="card.layout"] img, video[poster]').forEach(n=>{ const s=n.tagName==='VIDEO'?n.poster:(n.currentSrc||n.src); if(s&&!s.includes('profile_images')&&!media.includes(s)) media.push(s); });
+    out.push({postId:m[1], text:(t?t.innerText:'').trim(), url:link, at:time?time.getAttribute('datetime'):'', avatar:im?im.src:'', group:g?g.getAttribute('aria-label'):'', media});
   });
   return out;`
 
@@ -136,6 +148,7 @@ function collectThreads(account, cutoff) {
       url: r.url,
       postedAt: normalizeDate(r.at),
       avatar: r.avatar || "",
+      media: (r.media || []).slice(0, 4),
       engagement: {
         likes: parseCount(r.eng?.Like),
         replies: parseCount(r.eng?.Reply),
@@ -157,6 +170,7 @@ function collectX(handle, cutoff) {
       url: r.url || `https://x.com/${handle}/status/${r.postId}`,
       postedAt: normalizeDate(r.at),
       avatar: r.avatar || "",
+      media: (r.media || []).slice(0, 4),
       engagement: parseXGroup(r.group),
     }))
     .filter((it) => it.text && withinSince(it, cutoff))
@@ -185,11 +199,11 @@ async function fetchExistingPostIds() {
 }
 
 // 이미 적재된 글은 반응 수만 최신으로 갱신(반응은 시간이 지나며 늘어난다)
-async function updateEngagement(pageId, engagement) {
+async function updateEngagement(pageId, engagement, media) {
   const res = await fetch(`${NOTION_BASE}/pages/${pageId}`, {
     method: "PATCH",
     headers: NOTION_HEADERS,
-    body: JSON.stringify({ properties: engagementProps(engagement) }),
+    body: JSON.stringify({ properties: { ...engagementProps(engagement), ...(media?.length ? { Images: { rich_text: [{ text: { content: media.join("\n").slice(0, 1900) } }] } } : {}) } }),
   })
   if (!res.ok) throw new Error(`Notion update ${res.status}: ${await res.text()}`)
 }
@@ -201,6 +215,31 @@ async function insertPage(item, collectedAtISO) {
     body: JSON.stringify({ parent: { database_id: NOTION_DB }, properties: toNotionProperties(item, collectedAtISO) }),
   })
   if (!res.ok) throw new Error(`Notion insert ${res.status}: ${await res.text()}`)
+}
+
+// 사진 받기: <platform>_<postId>_<i>.jpg, manifest.jsonl 에 한 줄씩. 이미 받은 건 건너뛴다.
+async function saveMedia(items) {
+  mkdirSync(MEDIA_DIR, { recursive: true })
+  const man = join(MEDIA_DIR, "manifest.jsonl")
+  let n = 0, fail = 0
+  for (const it of items) {
+    for (const [i, url] of (it.media || []).entries()) {
+      const path = join(MEDIA_DIR, `${it.platform}_${it.postId}_${i}.jpg`)
+      if (existsSync(path)) continue
+      try {
+        const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } })
+        if (!r.ok) throw new Error(String(r.status))
+        const buf = Buffer.from(await r.arrayBuffer())
+        if (buf.length < 2000) throw new Error("too small")
+        writeFileSync(path, buf)
+        appendFileSync(man, JSON.stringify({ platform: it.platform, account: it.account, postId: it.postId, i, url: it.url, postedAt: it.postedAt, path }) + "\n")
+        n++
+      } catch {
+        fail++
+      }
+    }
+  }
+  log(`사진 저장: ${n}장 (실패 ${fail})`)
 }
 
 function gather(platform, fn, handles, cutoff) {
@@ -218,7 +257,7 @@ function gather(platform, fn, handles, cutoff) {
 }
 
 async function main() {
-  if (!NOTION_TOKEN || !NOTION_DB) {
+  if (!DRY && (!NOTION_TOKEN || !NOTION_DB)) {
     log("환경변수 누락: NOTION_TOKEN / NOTION_SOCIAL_DB_ID")
     process.exit(1)
   }
@@ -226,10 +265,15 @@ async function main() {
   const cutoff = sinceDate(SINCE_DAYS, Date.now())
 
   const collected = [
-    ...gather("threads", collectThreads, ACCOUNTS.threads, cutoff),
-    ...gather("x", collectX, ACCOUNTS.x, cutoff),
+    ...gather("threads", collectThreads, ONLY.length ? ACCOUNTS.threads.filter((a) => ONLY.includes(a)) : ACCOUNTS.threads, cutoff),
+    ...gather("x", collectX, ONLY.length ? ACCOUNTS.x.filter((a) => ONLY.includes(a)) : ACCOUNTS.x, cutoff),
   ]
-  log(`총 수집 ${collected.length}건 (cutoff ${cutoff})`)
+  log(`총 수집 ${collected.length}건 (cutoff ${cutoff}), 사진 달린 글 ${collected.filter((x) => x.media?.length).length}건`)
+  await saveMedia(collected)
+  if (DRY) {
+    for (const x of collected.slice(0, 8)) log(`  [dry] ${x.platform} @${x.account} ${x.postId} 반응 ${JSON.stringify(x.engagement)} 사진 ${x.media?.length ?? 0}`)
+    return
+  }
 
   let existing = new Map()
   try {
@@ -258,7 +302,7 @@ async function main() {
   let up = 0
   for (const item of again) {
     try {
-      await updateEngagement(existing.get(item.postId), item.engagement)
+      await updateEngagement(existing.get(item.postId), item.engagement, item.media)
       up++
     } catch (e) {
       log("반응 갱신 실패 (스킵):", item.postId, e.message)

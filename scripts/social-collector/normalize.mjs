@@ -129,6 +129,7 @@ export function toNotionProperties(item, collectedAtISO) {
   }
   if (item.avatar) props.Avatar = { url: item.avatar }
   if (item.engagement) Object.assign(props, engagementProps(item.engagement))
+  if (item.media?.length) props.Images = { rich_text: [{ text: { content: item.media.join("\n").slice(0, 1900) } }] }
   if (item.postedAt) props.PostedAt = { date: { start: item.postedAt } }
   return props
 }

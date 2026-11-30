@@ -43,6 +43,7 @@ const created = await j(
         Reposts: { number: {} },
         Views: { number: {} },
         EngagedAt: { date: {} },
+        Images: { rich_text: {} },
       },
     }),
   })
