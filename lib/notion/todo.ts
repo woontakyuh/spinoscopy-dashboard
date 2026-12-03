@@ -135,6 +135,7 @@ function buildQueryFilter(options: TodoQueryOptions): Record<string, unknown> | 
 
   if (options.excludeDone) {
     filters.push({ property: "Status", select: { does_not_equal: "Done" } })
+    filters.push({ property: "Status", select: { does_not_equal: "Cancelled" } })
   }
 
   if (options.status && options.status !== "all") {
@@ -162,9 +163,12 @@ export async function getTodayTodos(): Promise<TodoItem[]> {
   const response = await notionRequest<NotionQueryResponse>(`/databases/${dbId}/query`, {
     method: "POST",
     body: JSON.stringify({
+      // 완료(Done)와 취소(Cancelled)는 오늘 할일에서 제외
       filter: {
-        property: "Status",
-        select: { does_not_equal: "Done" },
+        and: [
+          { property: "Status", select: { does_not_equal: "Done" } },
+          { property: "Status", select: { does_not_equal: "Cancelled" } },
+        ],
       },
       sorts: [
         { property: "Due", direction: "ascending" },
