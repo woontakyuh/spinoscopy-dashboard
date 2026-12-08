@@ -2,6 +2,370 @@
   "generatedAt": "2026-09-21",
   "reels": [
     {
+      "date": "2026-12-08",
+      "title": "딥하프, 머리로 골반을 막아라",
+      "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 도복",
+      "url": "https://www.dropbox.com/scl/fi/7ux5qvz53rgyw8zat8i19/2026-12-08_.mp4?rlkey=2bxg7kiravla0zitwzqy0w421&dl=0",
+      "cuts": [
+        {
+          "no": 1,
+          "title": "같은 입구, 다리는 발목까지",
+          "quote": "손을 아래로 집어넣는 것까지 똑같아\n다리를 체인지하는 게 아니라 상대 발목까지 끌고 올 거야",
+          "pos": [
+            "hg",
+            "dhg"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2490",
+          "ss": 0,
+          "dur": 30
+        },
+        {
+          "no": 2,
+          "title": "★ 머리로 골반을 막는다",
+          "quote": "딥하프가드의 목표는 내 머리로 이 골반을 막아 주는 거\n못 막으면 리버스 하프에 깔려",
+          "pos": [
+            "dhg"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_2490",
+          "ss": 43,
+          "dur": 26
+        },
+        {
+          "no": 3,
+          "title": "일어나면 백, 흔들어 유지",
+          "quote": "상대가 일어나면? 일어나는 순간 백으로\n일어날 때마다 흔들어 주면 유지가 편해진다",
+          "pos": [
+            "dhg",
+            "back_top"
+          ],
+          "role": "bottom",
+          "phase": "back",
+          "src": "IMG_2490",
+          "ss": 113,
+          "dur": 28
+        },
+        {
+          "no": 4,
+          "title": "깔리면 두 발 짚고 브릿지",
+          "quote": "엉덩이가 딱 깔리는 시점 → 두 발 다 땅에, 하나만 짚지 마\n브릿지 → 바로 일어나서 오버언더",
+          "pos": [
+            "dhg",
+            "overunder"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_2490",
+          "ss": 170,
+          "dur": 29
+        },
+        {
+          "no": 5,
+          "title": "★ 파면 찝어서 앞으로 쏟기",
+          "quote": "겨드랑이 파면 당연히 찝어 → 짚은 손가락, 손목이 꺾여\n힘으로 막는 게 아니라 앞으로 쏟아지게 — 거의 백 가듯이",
+          "pos": [
+            "hg"
+          ],
+          "role": "bottom",
+          "phase": "grip",
+          "src": "IMG_2491",
+          "ss": 0,
+          "dur": 30
+        },
+        {
+          "no": 6,
+          "title": "띠 잡고 밧줄 타듯 올라가",
+          "quote": "밧줄 타듯이 올라가 → 잡은 시점부터 절대 만세 못 시켜\n상체 세우면 다리 포기하고 무조건 브릿지",
+          "pos": [
+            "hg",
+            "waiter"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_2493",
+          "ss": 70,
+          "dur": 30
+        },
+        {
+          "no": 7,
+          "title": "바지 밑단 → X → 강제 기상",
+          "quote": "들리면 내 발목을 상대 오금까지 → 엑스가 돼\n아래로 밀어 → 강제 기상",
+          "pos": [
+            "kshield",
+            "xg"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_2494",
+          "ss": 45,
+          "dur": 22
+        },
+        {
+          "no": 8,
+          "title": "양 바지 밑단이면 도망 못 간다",
+          "quote": "상대가 뒤로 쏙 빼면 답이 없어 → 못 빼게 바지 밑단\n양 바지 밑단 잡힌 상대는 도망가기가 너무 어려워",
+          "pos": [
+            "xg",
+            "back_top"
+          ],
+          "role": "bottom",
+          "phase": "back",
+          "src": "IMG_2494",
+          "ss": 118,
+          "dur": 30
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "노기, 옆구리를 지켜라",
+      "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 노기",
+      "url": "https://www.dropbox.com/scl/fi/3nbgp4bbedhu03p8svfry/2026-12-02_.mp4?rlkey=bj8o88dhcy0gam368lqkhd3bo&dl=0",
+      "cuts": [
+        {
+          "no": 1,
+          "title": "★ 옆구리를 뺏기지 마라",
+          "quote": "옆구리에 무릎이나 손이 찍히기 시작하면 리커버리가 어려워\n팔로 먼저 → 다리 집어넣고 → 반대 다리 높게",
+          "pos": [
+            "open",
+            "side_bottom"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_1834",
+          "ss": 27,
+          "dur": 30
+        },
+        {
+          "no": 2,
+          "title": "찍으면 안으로 굴러 백",
+          "quote": "왼손은 갈비뼈, 명치, 얼굴을 지켜 주는 역할\n방어하면서 안쪽으로 돌아 주면 쉽게 백테이크",
+          "pos": [
+            "open",
+            "back_top"
+          ],
+          "role": "bottom",
+          "phase": "back",
+          "src": "IMG_1834",
+          "ss": 130,
+          "dur": 32
+        },
+        {
+          "no": 3,
+          "title": "좋은 자세를 줘서 기대게",
+          "quote": "발바닥으로 견제하면 너무 멀어 → 그냥 일어나 버려\n최대한 좋은 자세를 줄 거야 → 상대가 기대기 시작",
+          "pos": [
+            "open"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_1835",
+          "ss": 32,
+          "dur": 30
+        },
+        {
+          "no": 4,
+          "title": "만세, 팔꿈치 세우고 엎드려 돌기",
+          "quote": "상대가 찍을 때 골반을 터틀로 숨겨\n만세하면서 팔꿈치 세우고 엎드려 → 돌아주면 백테이크",
+          "pos": [
+            "turtle_bottom",
+            "back_top"
+          ],
+          "role": "bottom",
+          "phase": "back",
+          "src": "IMG_1835",
+          "ss": 66,
+          "dur": 28
+        },
+        {
+          "no": 5,
+          "title": "윗무릎은 가슴에 붙여 둔다",
+          "quote": "윗무릎으로 밀어야 상대 백이 보여요\n떨어지면 안 돼 → 팔꿈치 세우는 이유가 가까이 가려고",
+          "pos": [
+            "turtle_bottom",
+            "back_top"
+          ],
+          "role": "bottom",
+          "phase": "back",
+          "src": "IMG_1836",
+          "ss": 14,
+          "dur": 32
+        },
+        {
+          "no": 6,
+          "title": "노기는 앉아서 하체 보호",
+          "quote": "노기에서는 하체 타잖아요 → 하체가 걸리기 싫어\n앉아서 보호하면서 내가 먼저 상대 다리를 잡아 와",
+          "pos": [
+            "situp",
+            "hg"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_1837",
+          "ss": 33,
+          "dur": 30
+        },
+        {
+          "no": 7,
+          "title": "락다운은 허벅지 먹기용",
+          "quote": "겨드랑이 미리 파 놓고 다리로 발목 엮어 당겨\n무릎 비트는 용도가 아니라 허벅지를 먹기 위한 용도",
+          "pos": [
+            "hg"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_1837",
+          "ss": 120,
+          "dur": 31
+        },
+        {
+          "no": 8,
+          "title": "매트릭스, 다리를 숨겨라",
+          "quote": "들어 올려서 앵클락이나 힐훅이 편해지니까\n요 다리 얼른 숨겨 → 하체에 걸리지 않게 매달려",
+          "pos": [
+            "dlr",
+            "back_top"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_1838",
+          "ss": 50,
+          "dur": 34
+        },
+        {
+          "no": 9,
+          "title": "DLR 무릎은 안쪽",
+          "quote": "내 무릎이 안쪽으로 숨겨지게 → 바깥이면 쉽게 돌려요\n멀어지면 오히려 쉽게 스윕 마무리",
+          "pos": [
+            "dlr"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_1839",
+          "ss": 0,
+          "dur": 44
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "title": "시합 리뷰, 스플릿 패스와 탑 스핀",
+      "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 도복",
+      "url": "https://www.dropbox.com/scl/fi/lihdsf9ize7tcvs86kllt/2026-11-23_.mp4?rlkey=7rvtbxa6rx0au43aj0mn7g2xq&dl=0",
+      "cuts": [
+        {
+          "no": 1,
+          "title": "정강이를 꼬리뼈에 붙인다",
+          "quote": "내 오른 다리가 상대방 꼬리뼈에 딱 만나야 됩니다\n올라타지면 엉덩이가 떨어지면서 무릎이 절대 못 버텨요",
+          "pos": [
+            "closed"
+          ],
+          "role": "top",
+          "phase": "pass",
+          "src": "IMG_0787",
+          "ss": 11,
+          "dur": 27
+        },
+        {
+          "no": 2,
+          "title": "쉬림프 전에 대각선으로 찔러",
+          "quote": "상대가 쉬림프 하기 전에 무릎을 더 찔러 넣을 거야\n앞쪽보다는 살짝 대각선 골반 쪽으로",
+          "pos": [
+            "closed"
+          ],
+          "role": "top",
+          "phase": "pass",
+          "src": "IMG_0787",
+          "ss": 86,
+          "dur": 28
+        },
+        {
+          "no": 3,
+          "title": "급하게 빼지 말고 깔아 앉기",
+          "quote": "다리를 급하게 빼지 않으니까 먼저 깔아 앉는다\n팔꿈치로 밀어 완전히 플랫 → 반대 다리 빼서 마운트",
+          "pos": [
+            "closed",
+            "mount_top"
+          ],
+          "role": "top",
+          "phase": "pass",
+          "src": "IMG_0787",
+          "ss": 113,
+          "dur": 30
+        },
+        {
+          "no": 4,
+          "title": "팔 벌어질 때 겨드랑이 아래로",
+          "quote": "팔꿈치 세우려고 팔 벌어져 있을 거야 → 겨드랑이 아래로\n골반까지, 바지까지 → 상대방이 겨드랑이 못 팝니다",
+          "pos": [
+            "halfpass"
+          ],
+          "role": "top",
+          "phase": "grip",
+          "src": "IMG_0788",
+          "ss": 0,
+          "dur": 20
+        },
+        {
+          "no": 5,
+          "title": "★ 손바닥 짚고 손목을 찝는다",
+          "quote": "감싸는 게 아니라 손바닥을 바닥에 → 조금 더 뒤로\n내 겨드랑이로 손목 찝을 때까지 → 만세를 절대 못 해야 돼",
+          "pos": [
+            "halfpass",
+            "hg"
+          ],
+          "role": "top",
+          "phase": "grip",
+          "src": "IMG_0788",
+          "ss": 80,
+          "dur": 30
+        },
+        {
+          "no": 6,
+          "title": "팔이 없으면 탑 스핀",
+          "quote": "상대가 완전히 만세 못 하게 찝어 놔\n팔이 없잖아 → 머리 잡고 그대로 깔면 탑 스피닝 → 사이드",
+          "pos": [
+            "halfpass",
+            "side_top"
+          ],
+          "role": "top",
+          "phase": "pass",
+          "src": "IMG_0788",
+          "ss": 132,
+          "dur": 30
+        },
+        {
+          "no": 7,
+          "title": "반대 방향은 왼 무릎만",
+          "quote": "원래 패스하는 주 방향이 아니니까 → 왼 무릎만 빼내\n저도 어색해요 — 골반을 들어서 무릎을 빼내",
+          "pos": [
+            "halfpass"
+          ],
+          "role": "top",
+          "phase": "pass",
+          "src": "IMG_0789",
+          "ss": 48,
+          "dur": 30
+        },
+        {
+          "no": 8,
+          "title": "바텀은 발목 쪽, 소매는 아래로",
+          "quote": "엉덩이는 최대한 발목 쪽 → 양 소매 컨트롤\n만세가 아니라 아래로 → 상대가 무릎 못 찔러 넣게",
+          "pos": [
+            "closed"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_0790",
+          "ss": 14,
+          "dur": 30
+        }
+      ]
+    },
+    {
       "date": "2026-11-16",
       "title": "시합 주간, 바지 잡고 뒤로 빠지며 패스",
       "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 도복",
@@ -2570,10 +2934,13 @@
     "lapel": "라펠 가드 (Lapel Guard)",
     "lasso": "라쏘 (Lasso Guard)",
     "legdrag": "레그드래그 (Leg Drag)",
+    "mount_top": "마운트 (Mount)",
     "omoplata": "오모플라타 (Omoplata)",
     "open": "오픈 가드 (Open Guard)",
+    "overunder": "오버언더 (Over-Under)",
     "qguard": "쿼터 가드 (Quarter Guard)",
     "rdlr": "리버스 DLR (Reverse DLR)",
+    "side_bottom": "사이드 당함 (Side (bottom))",
     "side_top": "사이드 컨트롤 (Side Control)",
     "situp": "싯업 가드 (Sit-up Guard)",
     "slx": "싱글렉 X (Single Leg X)",
@@ -2582,6 +2949,7 @@
     "standing": "스탠딩 (Standing)",
     "topbolo": "탑볼로 (Top Bolo)",
     "triangle": "삼각 (Triangle)",
+    "turtle_bottom": "터틀 방어 (Turtle (defending))",
     "turtle_top": "터틀 공격 (Turtle (attacking))",
     "waiter": "웨이터 가드 (Waiter Guard)",
     "worm": "웜 가드 (Worm Guard)",
