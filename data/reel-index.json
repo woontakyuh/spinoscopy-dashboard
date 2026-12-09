@@ -2,6 +2,123 @@
   "generatedAt": "2026-09-21",
   "reels": [
     {
+      "date": "2026-12-09",
+      "title": "막히면 밑으로, 발목은 숨겨라",
+      "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 노기",
+      "url": "https://www.dropbox.com/scl/fi/7ku91gh1t3o9ifa1r6s8i/2026-12-09_.mp4?rlkey=4uwfxvlgecz8is4se4xfjgsoy&dl=0",
+      "cuts": [
+        {
+          "no": 1,
+          "title": "싸우지 말고 처음부터 아래로",
+          "quote": "팔 잡혔는데 굳이 힘들게 싸우지 않고\n처음부터 아래로 → 허벅지 가져와 딥하프",
+          "pos": [
+            "turtle_bottom",
+            "dhg"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2527",
+          "ss": 0,
+          "dur": 29
+        },
+        {
+          "no": 2,
+          "title": "상대가 손 짚는 순간 안으로",
+          "quote": "상대방도 손을 땅에 짚어야 돼요\n그때 상대방 안쪽으로 들어가 → 발목 잘 잡고",
+          "pos": [
+            "dhg"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2527",
+          "ss": 42,
+          "dur": 16
+        },
+        {
+          "no": 3,
+          "title": "★ 웨이터 — 발목은 숨겨",
+          "quote": "무릎 끌어올리고 다리로 스윙 → 엉덩이 들어 허벅지 꼬아\n가만히 있으면 앵클락 — 숨겨, 안 걸리게",
+          "pos": [
+            "dhg",
+            "waiter"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_2527",
+          "ss": 64,
+          "dur": 30
+        },
+        {
+          "no": 4,
+          "title": "일어나다 막히면 세게 눕는다",
+          "quote": "다리 사이로 들어가며 복근으로 스윙\n종아리를 허벅지 위로, 상대 발목은 접히게 — 내 발목은 허벅지로 숨겨",
+          "pos": [
+            "hg",
+            "waiter"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2528",
+          "ss": 13,
+          "dur": 30
+        },
+        {
+          "no": 5,
+          "title": "★ 좌우로 흔들어 날린다",
+          "quote": "오른쪽 왼쪽으로 흔들어 → 넘어지면 놓고 일어나며 오버언더\n손 짚고 버티면 다시 올 때 반대쪽으로",
+          "pos": [
+            "waiter",
+            "overunder"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_2529",
+          "ss": 48,
+          "dur": 30
+        },
+        {
+          "no": 6,
+          "title": "손은 잡기만, 무릎을 땅에",
+          "quote": "골반하고 허벅지 힘으로 밀어 — 손은 다리 잡고만\n상대 무릎이 땅에 닿게 눌러주면 쉽게 넘어간다",
+          "pos": [
+            "waiter"
+          ],
+          "role": "bottom",
+          "phase": "sweep",
+          "src": "IMG_2529",
+          "ss": 87,
+          "dur": 26
+        },
+        {
+          "no": 7,
+          "title": "무릎은 배꼽, 손은 뒷목",
+          "quote": "일어나서 무릎을 배꼽에 찍어 → 손 빼서 어깨나 뒷목\n엉덩이 길게 빼며 무릎 골반으로 → 패스",
+          "pos": [
+            "halfpass",
+            "side_top"
+          ],
+          "role": "top",
+          "phase": "pass",
+          "src": "IMG_2529",
+          "ss": 107,
+          "dur": 30
+        },
+        {
+          "no": 8,
+          "title": "★ 앵클락: 발 딛고 오리 엉덩이",
+          "quote": "무릎은 상대 배꼽, 엉덩이 자세는 낮게\n오리 엉덩이처럼 쭉 빼 — 뒤꿈치랑 엉덩이 붙으면 발목 안전",
+          "pos": [
+            "ashi"
+          ],
+          "role": "top",
+          "phase": "escape",
+          "src": "IMG_2534",
+          "ss": 53,
+          "dur": 30
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "title": "딥하프, 머리로 골반을 막아라",
       "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 도복",
