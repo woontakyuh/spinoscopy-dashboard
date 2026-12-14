@@ -2,6 +2,134 @@
   "generatedAt": "2026-09-21",
   "reels": [
     {
+      "date": "2026-12-14",
+      "title": "손은 옆구리, 올 때 다리",
+      "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 기 · 오모플라타",
+      "url": "https://www.dropbox.com/scl/fi/mtdlbz2krn5p6egdyggal/2026-12-14_.mp4?rlkey=k38z3i8dsz1xejpdqg4dl5fvg&dl=0",
+      "cuts": [
+        {
+          "no": 1,
+          "title": "암바 막히면 오모플라타",
+          "quote": "손 놓지 말고 상대 손을 옆구리에 치워\n팔이 펴졌으니 그대로 옆구리에 차렷",
+          "pos": [
+            "closed",
+            "armb",
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "sub",
+          "src": "IMG_2767",
+          "ss": 0,
+          "dur": 27
+        },
+        {
+          "no": 2,
+          "title": "★ 손바닥은 내 골반 옆, 삼두를 잡아",
+          "quote": "상대 손바닥이 내 골반 옆, 옆구리에 오게\n최대한 팔꿈치 혹은 삼두 쪽을 잡아",
+          "pos": [
+            "dlr",
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "grip",
+          "src": "IMG_2768",
+          "ss": 85,
+          "dur": 22
+        },
+        {
+          "no": 3,
+          "title": "밀고, 쉬림프는 위로",
+          "quote": "한 번만 막아주면 돼, 한 타이밍만\n밀고 쉬림프를 위로",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2768",
+          "ss": 107,
+          "dur": 18
+        },
+        {
+          "no": 4,
+          "title": "상대 무릎이 어디 찍혔나",
+          "quote": "허벅지에 찍히는 것까진 괜찮아\n위쪽에 찍히면 오모플라타 못 해",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2768",
+          "ss": 126,
+          "dur": 28
+        },
+        {
+          "no": 5,
+          "title": "★★ 백스텝에 쉬림프, 올 때 다리",
+          "quote": "밀어놓고 백스텝 할 때 쉬림프하고\n올 때 오모플라타로 카운터",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "entry",
+          "src": "IMG_2769",
+          "ss": 116,
+          "dur": 30
+        },
+        {
+          "no": 6,
+          "title": "★ 꺾기 전에 묶어",
+          "quote": "빨리 상대방을 묶어야 돼\n라펠보다 좋은 건 반대팔을 묶는 거",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "maintain",
+          "src": "IMG_2770",
+          "ss": 0,
+          "dur": 22
+        },
+        {
+          "no": 7,
+          "title": "멀리서 억지로 꺾기는 요행",
+          "quote": "엉덩이 멀리 깔면 강제로 꺾어야 해\n이건 진짜 요행이에요",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "sub",
+          "src": "IMG_2770",
+          "ss": 55,
+          "dur": 25
+        },
+        {
+          "no": 8,
+          "title": "굴러도 팔꿈치는 안 빠지게",
+          "quote": "팔꿈치가 빠지면 안 돼\n최대한 가까이 굴러, 다리 꼬아서 밀어",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "sub",
+          "src": "IMG_2771",
+          "ss": 33,
+          "dur": 30
+        },
+        {
+          "no": 9,
+          "title": "반대편 놔두면 역오모",
+          "quote": "반대쪽 옆면을 제압 못 했잖아\n묶어놨으면 오모플라타 해봐 — 안 돼",
+          "pos": [
+            "omoplata"
+          ],
+          "role": "bottom",
+          "phase": "escape",
+          "src": "IMG_2772",
+          "ss": 15,
+          "dur": 30
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "title": "다리 밑으로 머리, 멀리 있는 골반",
       "subtitle": "조준용 관장님 · 와이어 주짓수 동탄 · 기 · 덕 언더 패스",
